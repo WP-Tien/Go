@@ -1,0 +1,12 @@
+Go Formatting Verbs (còn được gọi là Printf Verbs hay Format Specifiers) được sử dụng trong các hàm như  fmt.Printf, fmt.Sprintf để kiểm soát cách các giá trị được định dạng và in ra dưới dạng chuỗi. Chúng hoạt động như những placeholder cho các giá trị mà bạn muốn chèn vào chuỗi kết quả, và đồng thời chỉ định kiểu dữ liệu và định dạng cụ thể cho các giá trị đó.
+
+Một số Formatting Verbs phổ biến:
+. %v: Dùng để lấy giá trị của 1 biến.
+. %T: Dùng để hiển thị kiểu dữ liệu 1 biến.
+. %s: String.
+. %d: Integer (decimal)
+. %.f: Floating-point number.
+. %t: Boolean.
+. %c: Character (rune)
+. %p: Pointer
+. %%: Trường hợp khi cần hiển thị dấu %

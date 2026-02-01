@@ -1,0 +1,58 @@
+Package fmt trong Go được xây dựng để nhằm mục đích tương tác trực tiếp với dữ liệu như hiển thị dữ liệu, lấy dữ liệu từ bàn phím. Một số hàm trong package fmt hay sữ dụng:
+- Print, Println, Printf: Hiển thị dữ liệu trực tiếp ra màn hình.
+- Scan, Scanln, Scanf: Nhập dữ liệu từ bàn phím, yêu cầu con trỏ để gán giá trị.
+- Print, Sprintln, Sprintf: Xử lý chuỗi và trả kết quả (không in ra màn hình, thường dùng để lưu hoặc xử lý tiếp).
+
+1. Print (In ra nội dung liên tục) 
+fmt.Print("Hello ") 
+Hello World!
+
+2. Println (In ra nội dung và tự động thêm xuống dòng)
+fmt.Println("Hello") // Hello
+fmt.Println("World") // World!
+
+3. Printf (In ra nội dung định dạng theo mẫu (format specifiers))
+fmt.Printf("Hi %s, yeu are %d years old.\n", "Tuấn", "35")
+Hi Tuấn, you are 35 years old.
+
+4. Scan (Nhập dữ liệu từ người dùng và chỉ dừng khi đủ giá trị đầu vào yêu cầu)
+var firstname, lastname string
+fmt.Print("Enter your name: ")
+Output: Enter your name:
+fmt.Scan(&firstname, &lastname)
+Input: Vincent (enter) Chikikuto
+fmt.Println("Hello", firstname, lastname)
+Output: Hello Vincent Chikikuto
+
+5. Scanln (Nhập dữ liệu từ người dùng. Khi enter sẽ kết thúc việc nhập liệu dù chưa nhập đủ dữ liệu cho biến)
+var firstname, lastname string
+fmt.Print("Enter your name: ")
+Output: Enter your name:
+fmt.Scanln(&firstname, &lastname)
+Input: Chikikuto
+fmt.Println("Hello", firstname, lastname)
+Output: Hello Chikikuto
+
+6. Scanf (Nhập dữ liệu định dạng theo sẵn)
+var age int
+fmt.Print("Enter your age: ")
+Output: Enter your age:
+fmt.Scanf("%d", &age)
+Input: 35
+fmt.Printf("You are %d years old .\n", age)
+Output: You are 35 years old.
+
+7. Sprint (Trả về chuỗi kết quả (Không in ra màn hình))
+message := fmt.Sprint("Hello", "World")
+fmt.Println(message) 
+Hello World
+
+8. Sprintln (Trả về kết quả (có thêm newline cuối))
+message := fmt.Println("Hello", "World!")
+fmt.Println(message)
+Hello World!\n 
+
+9. Printf (Trả về chuỗi kết quả định dạng theo mẫu (format specifiers))
+message := fmt.Sprintf("Hi %s, you are %d years old.", "Chikikuto", 35)
+fmt.Println(message)
+Hi Chikikuto, you are 35 years old

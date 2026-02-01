@@ -1,0 +1,2 @@
+Biến là một vùng nhớ để lưu trữ 1 dữ liệu.
+Giá trị của biến có thể bị ghi đè.

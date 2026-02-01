@@ -1,0 +1,72 @@
+The new function is rarely used. For structs, use an & before a struct literal to create a pointer instance. You can’t use an & before a primitive literal (numbers, booleans, and strings) or a constant because they don’t have memory addresses; they exist only at compile time. When you need a pointer to a primitive type, declare a variable and point to it:
+(Hàm new hiếm khi được sử dụng.
+Đối với struct, hãy dùng & trước một struct literal để tạo ra một instance dạng con trỏ.
+
+Bạn không thể dùng & trước một literal nguyên thủy (số, boolean, string) hoặc một hằng số bởi vì chúng không có địa chỉ bộ nhớ — chúng chỉ tồn tại ở thời điểm biên dịch.
+Khi bạn cần con trỏ đến một kiểu nguyên thủy, hãy khai báo một biến và lấy địa chỉ của nó:)
+x := &Foo{}
+var y string
+z := &y
+
+
+
+
+
+
+
+Not being able to take the address of a constant is sometimes inconvenient. If you have a struct with a field of a pointer to a primitive type, you can’t assign a literal directly to the field:
+(Việc không thể lấy địa chỉ của một hằng số đôi khi gây bất tiện.
+Nếu bạn có một struct với một trường là con trỏ đến kiểu nguyên thủy, bạn không thể gán literal trực tiếp cho trường đó:)
+
+type person struct {
+FirstName string
+MiddleName *string
+LastName string
+}
+p := person{
+FirstName: "Pat",
+MiddleName: "Perry", // This line won't compile
+LastName: "Peterson",
+}
+
+Compiling this code returns the error:(Khi biên dịch đoạn code trên, Go báo lỗi:) cannot use "Perry" (type string) as type *string in field value
+If you try to put an & before "Perry", you’ll get the error message:(Nếu bạn thử đặt & trước "Perry", bạn sẽ gặp lỗi:) cannot take the address of "Perry"
+There are two ways around this problem. The first is to do what we showed previ‐ously, introduce a variable to hold the constant value. The second way is to write a helper function that takes in a boolean, numeric, or string type and returns a pointer to that type:
+(Có hai cách vượt qua vấn đề này:
+
+Cách 1: Tạo một biến để chứa giá trị hằng
+
+(Như ví dụ trước.)
+
+Cách 2: Tạo một hàm tiện ích (helper function)
+
+Hàm này nhận một giá trị boolean, số, hoặc string, và trả về một con trỏ đến kiểu dữ liệu đó:)
+
+func stringp(s string) *string {
+return &s
+}
+
+With that function, you can now write:
+
+p := person{
+FirstName: "Pat",
+MiddleName: stringp("Perry"), // This works
+LastName: "Peterson",
+}
+
+
+Why does this work? When we pass a constant to a function, the constant is copied to
+a parameter, which is a variable. Since it’s a variable, it has an address in memory. The
+function then returns the variable’s memory address.
+
+Use a helper function to turn a constant value into a pointer.
+
+(Tại sao cách này hoạt động?
+
+Khi chúng ta truyền một hằng số vào hàm, hằng số được copy vào tham số của hàm, và tham số là một biến.
+Vì là biến nên nó có địa chỉ bộ nhớ.
+Hàm sau đó trả về địa chỉ bộ nhớ của biến đó.
+
+👉 Tóm lại:
+
+Hãy dùng một hàm helper để biến một giá trị hằng thành một con trỏ.)

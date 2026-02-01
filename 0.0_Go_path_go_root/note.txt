@@ -1,0 +1,1 @@
+Dưới đây là giải thích ngắn gọn + ví dụ thực tế về GOPATH và GOROOT trong Golang, giúp bạn hiểu rõ cách chúng hoạt động.

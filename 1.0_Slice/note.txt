@@ -1,0 +1,7 @@
+Trong go Slice. là một cấu trúc dữ liệu linh hoạt hơn array. Nó giống "view" hoặc phần mở rộng động của một mảng bên dưới (underlying array).
+
+Slice là gì?
+Slice gồm 3 thành phần:
+. pointer -> trỏ đến phần tử đầu tiên trong mảng bên dưới
+. length -> số lượng phần tử hiện có
+. capacity -> số lượng phần tử tối đa có thể chứa (tính từ vị trí bắt đầu đến hết mảng)

@@ -1,0 +1,11 @@
+- Product
+- builder Interface (chứa các phương thức dùng để gán giá trị thuộc tính của Product)
+- Concrete Builder 1 (Có thể có nhiều concrete builder, tạo ra một đối tượng cụ thể cho Product này) -> Normal House
+- Concrete Builder 2 -> Igloo House
+- Director (liên kết giữa builder interface và concrete builder)
+
+
+Builder Interface: Khai báo các bước để xây dựng sản phẩm.
+Concrete Builder: Triển khai các bước cụ thể.
+Director (tuỳ chọn): Gọi các bước theo trình tự.
+Product: Đối tượng được xây dựng.

@@ -1,0 +1,5 @@
+Lưu ý: khi sử dụng go run . hoặc go build . chúng ta cần có file go.mod
+
+Command:
+- go run .
+Chường trình sẽ chạy kiếm hàm func main

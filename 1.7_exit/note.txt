@@ -1,0 +1,5 @@
+Hàm                 defer chạy?                     Dùng để làm gì?
+os.Exit             Không                           Thoát ngay lập tực, return code
+panic               Có                              Báo lỗi runtime, nhưng còn recover
+
+

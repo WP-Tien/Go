@@ -1,0 +1,20 @@
+Why close channels?
+- Signal Completion
+- Prevent Resource Leaks
+
+Best Practices for closing channels
+- Close channels only from the sender
+- Avoid closing channels more than once
+- Avoid closing channels from multiple goroutines
+
+Common patterns for closing channels
+- Pipeline pattern
+- Worker Pool Pattern
+
+Debugging and troubleshooting channel closures
+- Identify closing channel errors
+- Use `sync.WaitGroup` for Coordination
+
+Gỡ lỗi và khắc phục sự cố đóng kênh
+- Xác định lỗi đóng kênh
+- Sử dụng `sync.WaitGroup` để phối hợp

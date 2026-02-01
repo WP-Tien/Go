@@ -1,0 +1,15 @@
+Why Use Worker Pools ?
+- Resource Management (Quản lý tài nguyên)
+- Task Distribution (Phân phối tác vụ)
+- Scalability (Khả năng mở rộng)
+
+Conceptual Model (Mô hình khái niệm)
+- Tasks 
+- Workers
+- Task Queue
+
+Implementation Step (Bước triển khai)
+- Create a Task Channel
+- Create Worker Goroutines
+- Distribute tasks (Phân phối tác vụ)
+- Graceful shutdown

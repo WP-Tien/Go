@@ -1,0 +1,20 @@
+why is channel synchronization important ?
+- Ensures that data is properly exchanged between Goroutines
+- Coordinates the execution flow to avoid race conditions and ensure predictable behavior
+- Helps manage the lifecycle of Goroutines and the completion of tasks
+
+Common Pitfalls and Best Practices
+- Avoid Deadlocks
+- Close Channels
+- Avoid Unnecessary Blocking
+
+
+tại sao đồng bộ hóa kênh lại quan trọng?
+- Đảm bảo dữ liệu được trao đổi đúng cách giữa các Goroutine
+- Điều phối luồng thực thi để tránh tình trạng chạy đua và đảm bảo hành vi có thể dự đoán được
+- Giúp quản lý vòng đời của Goroutine và hoàn thành nhiệm vụ
+
+Những cạm bẫy phổ biến và phương pháp hay nhất
+- Tránh bế tắc
+- Đóng kênh
+- Tránh chặn không cần thiết

@@ -1,0 +1,34 @@
+The & is the address operator. It precedes a value type and returns the address of the memory location where the value is stored:
+(Dấu & là toán tử lấy địa chỉ. Nó đứng trước một giá trị và trả về địa chỉ vùng nhớ nơi giá trị đó được lưu trữ:)
+x := "hello"
+pointerToX := &x
+
+The * is the indirection operator. It precedes a variable of pointer type and returns the pointed-to value. This is called dereferencing:
+(Dấu * là toán tử gián tiếp (indirection operator). Nó đứng trước một biến kiểu con trỏ và trả về giá trị mà con trỏ đó trỏ đến. Việc này được gọi là dereference (giải tham chiếu):)
+x := 10
+pointerToX := &x
+fmt.Println(pointerToX) // prints a memory address (in ra địa chỉ bộ nhớ)
+fmt.Println(*pointerToX) // prints 10 (in ra 10)
+z := 5 + *pointerToX
+fmt.Println(z) // prints 15 (in ra 15)
+
+Before dereferencing a pointer, you must make sure that the pointer is non-nil. Your program will panic if you attempt to dereference a nil pointer:
+(Trước khi dereference một con trỏ, bạn phải đảm bảo rằng con trỏ đó không phải nil.
+Chương trình sẽ panic nếu bạn cố dereference một con trỏ nil:)
+var x *int
+fmt.Println(x == nil) // prints true
+fmt.Println(*x) // panics
+
+A pointer type is a type that represents a pointer. It is written with a * before a type
+name. A pointer type can be based on any type:
+(Kiểu con trỏ (pointer type) là một kiểu đại diện cho con trỏ. Nó được viết bằng ký hiệu * đứng trước tên kiểu.
+Một kiểu con trỏ có thể dựa trên bất kỳ kiểu dữ liệu nào:)
+x := 10
+var pointerToX *int
+pointerToX = &x
+
+The built-in function new creates a pointer variable. It returns a pointer to a zero value instance of the provided type:
+(Hàm dựng sẵn new tạo một biến con trỏ. Nó trả về một con trỏ trỏ đến giá trị zero value của kiểu được cung cấp:)
+var x = new(int)
+fmt.Println(x == nil) // prints false
+fmt.Println(*x) // prints 0

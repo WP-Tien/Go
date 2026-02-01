@@ -1,0 +1,5 @@
+Trong Go (Golang), map là một cấu trúc dữ liệu lưu trữ cặp khoá-giá trị (key-value pair). Mỗi khoá trong map phải là một kiểu dữ liệu có thể so sánh (ví dụ: int, string, hay bất kỳ kiểu dữ liệu nào có thể so sánh được). Cấu trúc map trong Go giúp bạn tra cứu, chèn, và xoá các phần từ một cách nhanh chóng.
+ 
+Một số lưu ý:
+. map không giữ thứ tự các phần tử, nghĩa là các phần tử trong map sẽ không được sắp xếp theo thứ tự bạn thêm vào.
+. Khi truy xuất giá trị từ map, nếu khoá không tồn tại, giá trị trả về sẽ là kiểu mặc định của giá trị (0 đối với int, "" đối với string, v.v.), nhưng bạn có thể kiểm tra bằng cách sử dụng cú pháp value, ok.

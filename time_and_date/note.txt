@@ -1,0 +1,21 @@
+Why use timers ?
+- timeouts
+- delays
+- periodic tasks
+
+The `time.Timer` Type
+- Creating a Timer
+- Timer Channel
+- Stopping a Timer
+
+Practical Use Cases for Timers
+- Implementing Timeouts
+- Scheduling Delayed Operations
+- Periodic Tasks
+- Handle Large Numbers of Goroutines
+- Use `defer` for Unlocking
+
+Best Practices
+- Avoid Resource Leaks
+- Combine with Channels
+- Use `time.After` for Simple Timeouts

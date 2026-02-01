@@ -1,0 +1,17 @@
+- Go run
+Lệnh go run thực tế biên dịch mã của bạn thành nhị phân. Tuy nhiên, nhị phân được xây dựng trong một thư mục tạm thời. Lệnh go run xây dựng nhị phân, thực thi nhị phân từ thư mục tạm thời đó, sau đó xóa nhị phân sau khi chương trình của bạn hoàn tất. Điều này làm cho lệnh go run hữu ích để thử nghiệm các chương trình nhỏ hoặc sử dụng Go như một ngôn ngữ lập trình.
+Sử dụng go run khi bạn muốn xử lý một chương trình Go như một tập lệnh và
+chạy mã nguồn ngay lập tức.
+
+- Go build
+Hầu hết thời gian bạn muốn xây dựng một tệp nhị phân để sử dụng sau này. Đó là nơi bạn sử dụng lệnh go
+build. Trên dòng tiếp theo trong thiết bị đầu cuối của bạn, hãy nhập:
+go build hello.go
+Điều này tạo ra một tệp thực thi có tên là hello (hoặc hello.exe trên Windows) trong thư mục hiện tại. Chạy nó và không có gì ngạc nhiên khi bạn thấy Hello, world! được in trên màn hình. Tên của tệp nhị phân khớp với tên của tệp hoặc gói mà bạn đã truyền vào. Nếu bạn muốn một tên khác cho ứng dụng của mình hoặc nếu bạn muốn lưu trữ nó ở một vị trí khác, hãy sử dụng cờ -o. Ví dụ: nếu chúng ta muốn biên dịch mã của mình thành tệp nhị phân
+có tên là "hello_world", chúng ta sẽ sử dụng:
+go build -o hello_world hello.go
+
+Sử dụng go build để tạo tệp nhị phân được phân phối cho những người khác sử dụng. Hầu hết thời gian, đây là những gì bạn muốn làm. Sử dụng cờ -o để đặt tên hoặc vị trí khác cho tệp nhị phân.
+
+Chạy chương trình bằng cách:
+./hello

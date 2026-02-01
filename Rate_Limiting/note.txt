@@ -1,0 +1,103 @@
+Trong Go (Golang), rate limiting (giới hạn tốc độ) là kỹ thuật dùng để kiểm soát số lượng yêu cầu hoặc hành động được thực hiện trong một khoảng thời gian nhất định. Go cung cấp một số cách để triển khai rate limiting hiệu quả và linh hoạt.
+
+Dưới đây là các loại rate limiting phổ biến trong Golang:
+
+🛠 1. Token Bucket (xô token)
+Cơ chế: Một "xô" chứa token được làm đầy theo tốc độ cố định. Mỗi yêu cầu sẽ lấy 1 token ra khỏi xô. Nếu không còn token → bị chặn.
+
+Phù hợp: Trường hợp cho phép bùng nổ ngắn hạn (burst) nhưng giới hạn theo thời gian dài.
+
+✅ Thư viện hỗ trợ: golang.org/x/time/rate
+go
+Copy
+Edit
+import (
+    "golang.org/x/time/rate"
+    "time"
+)
+
+func main() {
+    limiter := rate.NewLimiter(2, 5) // 2 req/s, burst tối đa 5
+
+    for i := 0; i < 10; i++ {
+        if limiter.Allow() {
+            fmt.Println("Allowed", i)
+        } else {
+            fmt.Println("Rate limited", i)
+        }
+        time.Sleep(300 * time.Millisecond)
+    }
+}
+
+⏰ 2. Leaky Bucket
+Cơ chế: Gần giống token bucket nhưng xử lý theo FIFO, tốc độ rò rỉ (xử lý yêu cầu) là hằng số → không cho phép bùng nổ.
+
+Phù hợp: Các hệ thống cần công bằng và đều đặn, không bùng nổ.
+
+⚠️ Không có thư viện chính thức trong Go, nhưng có thể implement thủ công hoặc dùng bên thứ 3.
+
+🧮 3. Fixed Window
+Cơ chế: Đếm số lượng yêu cầu trong cửa sổ thời gian cố định (ví dụ mỗi 1 phút).
+
+Nhược điểm: Gây vấn đề bùng nổ đầu/đuôi cửa sổ.
+
+Phù hợp: Hệ thống đơn giản, không cần độ chính xác cao.
+
+Ví dụ:
+go
+Copy
+Edit
+type FixedWindowLimiter struct {
+    mu         sync.Mutex
+    limit      int
+    windowTime time.Duration
+    count      int
+    windowStart time.Time
+}
+
+func NewFixedWindowLimiter(limit int, window time.Duration) *FixedWindowLimiter {
+    return &FixedWindowLimiter{
+        limit:      limit,
+        windowTime: window,
+        windowStart: time.Now(),
+    }
+}
+
+func (l *FixedWindowLimiter) Allow() bool {
+    l.mu.Lock()
+    defer l.mu.Unlock()
+
+    now := time.Now()
+    if now.Sub(l.windowStart) > l.windowTime {
+        l.windowStart = now
+        l.count = 0
+    }
+
+    if l.count < l.limit {
+        l.count++
+        return true
+    }
+
+    return false
+}
+
+🧠 4. Sliding Window / Sliding Log
+Cơ chế: Ghi lại timestamp các request, rồi đếm số request trong thời gian trượt.
+
+Chính xác hơn Fixed Window nhưng tốn tài nguyên hơn (vì cần lưu nhiều timestamp).
+
+Phù hợp: API yêu cầu rate limiting chính xác, không bị "burst".
+
+🔐 5. Per-user / Per-IP Rate Limiting
+Cơ chế: Áp dụng limit cho từng user/IP riêng biệt (dùng map hoặc cache như Redis).
+
+Thường kết hợp với các kỹ thuật trên, ví dụ: mỗi user có rate.Limiter riêng.
+
+🔧 Một số thư viện Go hỗ trợ Rate Limiting nâng cao:
+Tên thư viện	Đặc điểm
+golang.org/x/time/rate	Hỗ trợ token bucket, dễ dùng
+juju/ratelimit	Token bucket đơn giản
+ulule/limiter	Hỗ trợ Redis + sliding window
+go-redis/redis_rate	Dùng với Redis, thích hợp cho phân tán
+
+Nếu bạn đang xây dựng một API, reverse proxy, hoặc hệ thống phân tán và muốn áp dụng rate limiting theo từng IP, từng API key, hoặc global, có thể triển khai bằng cách kết hợp Redis + sliding window + middleware.

@@ -1,0 +1,6 @@
+https://www.youtube.com/watch?v=QPWNAhwzzYQ&list=PLTasIXUHepx0tYvXfFsbEl69VbMCZDH1i&index=2
+
+- Module là nơi sẽ lưu trữ các package (package Util, Package Main, Package Database), một module có thể lưu 1 hoặc nhiều package. Và cách đặt tên của một module là name.com/demo-golang
+- Trong mỗi package có những file go (1 hoặc nhiều), ví dụ c.go, b.go, a.go
+- Trong những file go phải có một func main() {}
+- Trong chương trình có nhiều package, nhưng nó chỉ kiếm package main và func main để combine mà thôi. (combine ra nhị phân)

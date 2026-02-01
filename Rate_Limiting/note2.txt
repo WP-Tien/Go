@@ -1,0 +1,12 @@
+- Why Use Rate Limiting ?
+-- Prevent Overload
+-- Fairness
+-- Abuse Prevention
+-- Cost Management
+
+- Common Rate Limiting Algorithms
+-- Token Bucket Algorithm
+-- Leaky Bucket Algorithm
+-- Fixed Window Counter
+-- Sliding Window Log
+-- Sliding Window Counter

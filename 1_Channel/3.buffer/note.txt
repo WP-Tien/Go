@@ -1,0 +1,8 @@
+Trong Golang, channel buffer (kênh đệm) là một loại channel có khả năng lưu trữ một số lượng giá trị nhất định mà không cần người nhận đọc ngay lập tức. Đây là một phần của cơ chế đồng bộ trong Go, giúp các goroutine giao tiếp với nhau.
+
+
+- Cách hoạt động
+Khi gửi (ch <- val): nếu buffer chưa đầy, gửi sẽ không bị chặn.
+Nếu buffer đầy, goroutine gửi sẽ bị block cho đến khi có chỗ trống.
+Khi nhận (<-ch): nếu buffer không rỗng, nhận sẽ lấy giá trị ra ngay.
+Nếu buffer rỗng, goroutine nhận sẽ bị block cho đến khi có giá trị.

@@ -1,0 +1,18 @@
+Why use buffered channels?
+- Asynchronous Communication
+- Load Balancing
+- Flow control
+
+Creating buffered channels
+- make (chan type, capacity)
+- buffer capacity
+
+Key concepts of channel buffering
+- blocking behavior
+- Non-blocking operations
+- Impact on performance
+
+Best practices for using buffered channels
+- Avoid over-buffering
+- Graceful shutdown
+- Monitoring buffer usage

@@ -1,0 +1,11 @@
+Goroutine là đơn vị thực thi nhẹ (lightweight thread) trong Go, cho phép chạy các hàm song song (concurrency) một cách đơn giản và hiệu quả. Đây là một trong những tính năng mạnh nhất trong Go.
+
+ . Goroutine là một hàm hoặc đoạn mã chạy độc lập với các goroutine khác trong cùng chương trình.
+ . Để tạo goroutine, chỉ cần thêm từ khoá go trước lời gọi hàm:
+
+ go myFunction()
+
+ Tại sao goroutine rất nhẹ ?
+ . Mỗi goroutine chỉ dùng khoảng 2KB stack ban đầu (tự động tăng/giảm).
+ . Scheduler của Go (GMP model) rất tối ưu.
+ . Bạn có thể tạo hàng trăm nghìn goroutine mà không bị nặng như thread hệ điều hành.

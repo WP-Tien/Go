@@ -1,0 +1,20 @@
+Nó đặc biệt hữu ích trong các chương trình đa luồng (concurrent), ví dụ như HTTP server hoặc các hệ thống xử lý bất đồng bộ, giúp kiểm soát việc hủy bỏ, timeout và truyền dữ liệu giữa các goroutine một cách an toàn.
+
+
+So let's say in this example, we were trying to get information from another API.
+
+We were fetching information from another API and it may be a big piece of data, a large piece of data,
+
+maybe thousands of lines of data from a database, and if it takes more than 30s, then we can return
+
+a value that the function timed out and we have no return values as of now.
+
+Please try again.
+
+And that's because maybe we know that this fetching of data should not take more than five seconds,
+
+or at most 10s.
+
+But if it's taking more than 30s, then we use this scenario where where if it exceeds more than 30s,
+
+we will time this function out.

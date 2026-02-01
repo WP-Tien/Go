@@ -1,0 +1,2 @@
+go mod init colly-basic
+go get github.com/gocolly/colly

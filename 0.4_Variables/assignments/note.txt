@@ -1,0 +1,15 @@
+-Literals
+Literal trong Go đề cập đến việc viết ra a number, character hoặc string.
+
+-Booleans
+Kiểu bool biểu diễn các biến Boolean. Các biến kiểu bool có thể có một trong
+hai giá trị: true hoặc false. Giá trị zero của bool là false:
+var flag bool // không có giá trị nào được gán, được đặt thành false
+var isAwesome = true
+
+-Numeric Types
+-- Integer types
+    integer.png
+-- Floating point types
+
+- Const

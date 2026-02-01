@@ -1,0 +1,25 @@
+🪟 Fixed Window Counter là gì?
+Cơ chế hoạt động:
+Thời gian được chia thành các cửa sổ cố định (fixed windows), ví dụ: 1 giây, 1 phút, 10 phút,...
+
+Mỗi cửa sổ đếm số lượng yêu cầu (requests).
+
+Nếu số request trong cửa sổ hiện tại vượt quá giới hạn đã đặt trước, các request tiếp theo bị từ chối.
+
+Khi sang cửa sổ tiếp theo, bộ đếm được reset.
+
+Ví dụ:
+Cho phép 5 requests mỗi phút:
+
+Nếu trong phút đó đã có 5 request, các request tiếp theo bị chặn.
+
+Khi sang phút mới, người dùng có thể gửi lại tối đa 5 request nữa.
+
+⚠️ Ưu và nhược điểm
+Ưu điểm	Nhược điểm
+Rất dễ cài đặt và hiểu	Không mượt mà: nếu cửa sổ vừa reset, người dùng có thể gửi gấp đôi giới hạn trong thời gian ngắn
+Hiệu quả về bộ nhớ	Không linh hoạt với lưu lượng burst hoặc không đều
+
+📦 Ứng dụng thực tế:
+Đơn giản, phù hợp cho hệ thống nhỏ hoặc nội bộ.
+Có thể dùng để bảo vệ các endpoint API, giới hạn số lần login thử.

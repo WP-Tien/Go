@@ -1,0 +1,44 @@
+- Practical Use Cases for Rate Limiting
+-- API Rate Limiting
+-- Traffic Shaping
+-- Preventing Abuse
+-- Load Management
+
+- Best Practices
+-- Chose the Right Algorithm
+-- Handle Edge Cases
+-- Monitor and Adjust
+-- Graceful Handling of Rate Limits
+
+
+- Các trường hợp sử dụng thực tế cho việc giới hạn tốc độ
+-- Giới hạn tốc độ API
+-- Định hình lưu lượng
+-- Ngăn chặn lạm dụng
+-- Quản lý tải
+
+- Các biện pháp thực hành tốt nhất
+-- Chọn đúng thuật toán
+-- Xử lý các trường hợp ngoại lệ
+-- Giám sát và điều chỉnh
+-- Xử lý khéo léo các giới hạn tốc độ
+
+1. Leaky Bucket là gì?
+Leaky Bucket (xô rò) là một thuật toán kiểm soát lưu lượng (rate limiting) giúp giới hạn số lượng yêu cầu xử lý trong một khoảng thời gian, bằng cách:
+
+Tưởng tượng một cái xô có lỗ ở đáy, nước (yêu cầu) được đổ vào xô.
+
+Nước rò rỉ ra đáy với tốc độ cố định.
+
+Nếu bạn đổ quá nhanh (nhiều yêu cầu tới cùng lúc), nước tràn ra ngoài → các yêu cầu bị từ chối.
+
+2. Khác biệt với Token Bucket
+Đặc điểm	       Leaky Bucket	        Token Bucket
+Tốc độ xử lý	   Đều đặn (fixed rate)	Linh hoạt hơn
+Cho phép bùng nổ   ❌ Không	           ✅ Có
+Phù hợp	           Throttling đều đặn	Thích hợp khi cần burst (API)
+
+3. Ứng dụng thực tế
+Giới hạn request đến API, socket, hoặc tác vụ nền.
+Đảm bảo hệ thống xử lý đều đặn, không bị “dội bom” request.
+Tránh overload khi có quá nhiều truy cập cùng lúc.

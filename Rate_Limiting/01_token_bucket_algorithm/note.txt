@@ -1,0 +1,16 @@
+🪣 Khái niệm cơ bản về Token Bucket
+Cách hoạt động:
+Bạn hình dung có một cái xô (bucket) chứa các token.
+Token được thêm vào xô theo tốc độ cố định (ví dụ: 1 token/giây).
+Khi một yêu cầu đến, nó phải lấy 1 token từ xô thì mới được xử lý.
+Nếu xô không còn token (tức là hết quota), thì:
+Hoặc yêu cầu bị từ chối.
+Hoặc yêu cầu phải chờ cho đến khi có token.
+
+Ưu điểm:
+Linh hoạt hơn leaky bucket vì cho phép burst (tức là bùng nổ traffic trong thời gian ngắn), miễn là không vượt quá dung lượng xô.
+
+📦 Ứng dụng thực tế:
+Giới hạn API request từ client.
+Chống spam trong các hệ thống chat, log, hay hệ thống gửi email.
+Giới hạn tốc độ tải tài nguyên.

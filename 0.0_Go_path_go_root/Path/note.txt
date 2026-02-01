@@ -1,0 +1,75 @@
+*. GOROOT là gì ?
+GOPATH là thư mục làm việc của bạn - nơi chứa:
+ . source code bạn viết
+ . dependencies tải về
+ . binary build ra
+
+ => Bạn có thể tuỳ chỉnh GOPATH theo ý bạn thích
+ 
+------------------------------------------------------------------------------------------------
+
+GOPATH là một biến môi trường chỉ thư mục làm việc của Go, dùng để lưu trữ mã nguồn, các package đã được biên dịch và các tệp thực thi trước khi Go modules ra đời. Mặc định, nó nằm ở $HOME/go trên Unix hoặc %USERPROFILE%\\go trên Windows. Ngày nay, với sự ra đời của Go modules, GOPATH không còn là bắt buộc và được thay thế bằng hệ thống module để quản lý dependencies, cho phép các dự án được tạo ở bất kỳ đâu và hỗ trợ tốt hơn cho việc quản lý phiên bản của package.
+
+Trước khi có Go modules
+ . GOPATH là thư mục làm việc chính cho mọi dự án Go.
+ . Bên trong GOPATH có các thư mục con:
+  . src: Nơi chứa mã nguồn.
+  . bin: Chứa các tệp thực thi sau khi biên dịch.
+  . pkg: Chứa các package đã biên dịch.
+ . Người dùng cần tạo dự án trong thư mục $GOPATH/src
+
+Hiện tại với Go modules
+ . GOPATH vẫn còn tồn tại nhưng đã trở nên ít quan trọng hơn.
+ . Go modules cho phép bạn tạo dự án ở bất kỳ đâu, không còn bắt buộc phải nằm trong GOPATH.
+ . Hệ thống modules giúp quản lý các phiên bản package một cách hiệu quả hơn.
+ . Thư mục GOPATH vẫn được sử dụng để lưu trữ các module của bên thứ ba.
+ 
+- Xem GOPATH
+
+go env GOPATH
+
+- Ví dụ GOPATH 
+/home/user/go
+
+- Cấu trúc GOPATH (kiểu cũ nhưng vẫn tồn tại)
+
+GOPATH/
+|- src <- chứa source code
+|- pkg <- chứa gói đã biên dịch
+|- bin <- chứa file binary sau khi build
+
+Ví dụ thực tế
+Ví dụ: GOPATH=/home/alice/go
+bạn tạo project:
+
+/home/alice/go/src/myapp/main.go
+
+* Chạy app:
+
+cd ~/go/src/myapp
+go run main.go
+
+* Build app: ( output )
+
+go build -o myapp
+
+* Binary xuất hiện tại:
+
+~/go/bin/myapp
+
+
+
+--------------------------------------------------------------------------------------------------
+Từ Go 1.11+ → go mod thay thế hoàn toàn cách tổ chức code trong GOPATH.
+
+Khi dùng Go modules:
+
+Bạn có thể đặt project ở bất kỳ đâu, không bắt buộc trong GOPATH.
+
+GOPATH chỉ dùng để cache dependencies.
+
+Ví dụ: Bạn đặt project ở Desktop:
+
+~/Desktop/my-project
+go mod init my-project
+go run .

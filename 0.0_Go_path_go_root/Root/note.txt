@@ -1,0 +1,41 @@
+*. GOROOT là gì ?
+GOROOT là thư mục cài đặt của Go - nơi chứa:
+ . compiler (go)
+ . standard library (fmt, net/http,...)
+ . các tool liên quan
+
+Bạn không nên chỉnh sửa GOROOT (trừ khi cài nhiều phiên bản Go).
+
+------------------------------------------------------------------------------------------------
+
+"Go root" trong Golang có thể đề cập đến hai khái niệm chính: thư mục gốc (root directory) của dự án, nơi chưa file cấu hình module như go.mod, hoặc lệnh gốc (root command) trong các ứng dụng dòng lệnh (CLI) được xây dựng bằng thư viện như Cobra. Thư mục gốc là nơi chứa toàn bộ mã nguồi và tài nguyên của dự án, còn root command là lệnh chính được thực thi đầu tiên và các lệnh con sẽ được xử lý từ đó.
+
+1. Thư mục gốc (Root Directory)
+ . Định nghĩa: là thư mục cao nhất trong cấu trúc dự án Golang của bạn.
+ . Chức năng: Chứa tất cả mã nguồn, tài nguyên và các file cấu hình quan trọng của dự án.
+ . go.mod: Một file quan trọng nằm trong thư mục gốc, dùng để quản lý các module và các gói phụ thuộc của dự án.
+
+2. Lệnh gốc (Root Command)
+ . Định nghĩa: Trong các ứng dụng CLI, lệnh gốc là điểm khởi đầu để thực thi các chức năng khác.
+  . Chức năng: Root command điều phối và thực thi các lệnh con. Ví dụ, trong ứng dụng có lệnh chính là mycli, bạn có thể gọi các lệnh con như mycli (thực thi root command) hoặc mycli --version.
+  . Ví dụ: sử dụng thư viện Cobra, file root.go sẽ chứa logic cho lệnh gốc, trong đó có thể có các hàm để thực thi các hành động cụ thể.
+
+Tóm lại:
+-- Thư mục gốc là nơi chứa toàn bộ dự án, quan trọng với việc quản lý gói thông qua file go.mod.
+-- Lệnh gốc: Là lệnh chính được thực thi trong một ứng dụng dòng lệnh CLI có thể được định nghĩa trong file như root.go
+-- Sự liên quan: cả hai đều chỉ đến điểm khởi đầu của một thứ gì đó trong dự án Golang của bạn, một là điểm khởi đầu về cấu trúc thư mục, một là điểm khởi đầu về logic thực thi
+
+Xem GOROOT
+
+ . go env GOROOT
+
+Ví dụ GOROOT macOS
+
+/usr/local/go
+
+Bên trong GOROOT
+
+/usr/local/go
+|-bin
+|-pkg
+|-src <- thư viện chuẩn (fmt, strings, net, ...)

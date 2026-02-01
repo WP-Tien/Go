@@ -1,0 +1,10 @@
+Why Use Sorting by Functions ?
+- Custom Criteria 
+- Reusability
+- Flexibility
+
+Sorting by Functions
+- `sort.Interface` consists of three methods
+-- Len() int
+-- Less(i, j int) bool
+-- Swap(i, j int)

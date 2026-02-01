@@ -1,0 +1,12 @@
+Non Blocking Operations
+
+Why use non-blocking operations ?
+- Avoid deadlocks
+- Improve efficiency
+- Enhance concurrency
+
+Best practices for non-blocking operations
+- Avoid busy waiting
+- Handle channel closure properly
+- Combine with context for canclellations
+- Ensure channel capacity management

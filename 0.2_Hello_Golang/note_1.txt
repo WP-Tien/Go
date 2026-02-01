@@ -1,0 +1,33 @@
+1. Golang là ngôn ngữ biên dịch (compiled language), không phải phiên dịch. Mã nguồn Go được chuyển đổi trực tiếp thành mã máy (binary) trước khi chạy, mang lại hiệu suất cao, tương đương với các ngôn ngữ như C++.
+ . Biên dịch: Golang biên dịch mã nguồn của nó thành tệp thực thi (binary) để chạy trực tiếp trên hệ thống mà không cần qua trình thông dịch.
+ . Hiệu suất: Nhờ là ngôn ngữ biên dịch, Go có hiệu suất xử lý tốt, ngang ngửa với các ngôn ngữ cấp thấp như C và C++.
+ . Đặc điểm: Golang là ngôn ngữ kiểu tĩnh, giúp giảm thiểu lỗi khi thực thi mã nguồn, đồng thời hỗ trợ mạnh mẽ cho lập trình đồng thời(concurrency).
+
+2. Golang là gì ?
+Go, còn được biết đến với tên Golang, là một ngôn ngữ lập trình biên dịch, kiểu dữ liệu tĩnh (statically typed) yêu cầu khai báo kiểu khi tạo biến, hay được gọi là ngôn ngữ bậc thấp, gần với ngôn ngữ máy tính hơn là ngôn ngữ con người. Golang được thiết kế tại Google bởi Robert Griesemer, Rob Pike và Ken Thompson.
+
+- Các đặc điểm và tính năng nổi bật của Golang
+
+Cú pháp đơn giản và hiệu quả
+Golang có cú pháp tương tự như C nhưng bổ sung nhiều tính năng nhằm cải thiện tính an toàn và hiệu suất như an toàn bộ nhớ, thu gom rác, kiểu dữ liệu cấu trúc và xử lý đồng thời (concurrency).
+
+Một số đặc điểm nổi bật khi viết code bằng Go (so với ngôn ngữ khác):
+. Khai báo biến có thể được đơn giản hoá với kiễu dữ liệu được xác định tự động trong một số trường hợp. Ví dụ: cho phép sử dụng x:= 0 thay vì var x int = 0 hoặc var x = 0.
+. Hàm trong Golang có thể trả về nhiều giá trị, thường được sử dụng để trả về cả kết quả và trạng thái lỗi từ một hàm.
+. Golang hỗ trợ một loạt các kiểu dữ liệu tích hợp và làm cho việc xử lý mảng (arrays), lát(slices), và bản đồ (maps) trở nên đơn giản.
+. Câu lệnh range cho phép tạo vòng lặp dễ dàng.
+
+Cho phép triển khai code tiện lợi và đa năng
+Các hướng triển khai và chạy code của Golang mang đến sự tiện lợi và đa năng:
+. Bộ công cụ biên dịch "gc" tự lưu trữ của Google, hướng đến nhiều hệ điều hành và WebAssembly.
+. Giao diện "gofrontend" cho các trình biên dịch khác, kèm theo thư viện libgo.
+
+Khả năng biên dịch và chạy đa lõi
+Một đặc điểm nỗi bật khác của Golang là khả năng biên dịch sang JavaScript cho phát triển web front-end thông qua GopherJS. Golang được tạo ra để tăng cường năng suất lập trình trong thế giới hiện đại khi các chip có thể hỗ trợ chạy đa lõi, tăng cường kết nối mạng và kích thước của mã nguồn lớn.
+
+Mục tiêu của Golang là kết hợp những điểm mạnh của các ngôn ngữ động như Python với hiệu suất và an toàn kiểu của ngôn ngữ như C.
+
+Hỗ trợ đồng thời
+Một tính năng đặc trưng khác của Golang là hỗ trợ đồng thời ngay trong ngôn ngữ thông qua goroutines và channels.
+
+Tính năng này cho phép lập trình viên viết ứng dụng hiệu năng cao và có khả năng mở rộng, làm cho Golang đặc biệt phù hợp với các máy chủ web, pipline dữ liệu, và các hệ thống khác đòi hỏi độ đồng thời cao.

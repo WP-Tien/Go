@@ -1,0 +1,35 @@
+Why Use Stateful Goroutines ?
+- State Management
+- Concurrency
+- Task Execution
+
+Key Concepts of Stateful Goroutines
+- State Preservation
+- Concurrency Management
+- Lifecycle Management
+
+Tại sao nên sử dụng Stateful Goroutine?
+- Quản lý trạng thái
+- Đồng thời
+- Thực thi tác vụ
+
+Các khái niệm chính của Stateful Goroutine
+- Bảo toàn trạng thái
+- Quản lý đồng thời
+- Quản lý vòng đời
+
+Handling COncurrency and Synchronization
+- Mutexes and Locks
+- Atomic Operations
+- Channels for Communication
+
+Common Use Cases
+- Task Processing
+- Stateful Services
+- Data Stream Processing
+
+Best Practices
+- Encapsulate State
+- Synchronize Access 
+- Synchronize Access
+- Monitor and Debug

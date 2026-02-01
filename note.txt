@@ -1,0 +1,1 @@
+Ở trong golang nên sử dụng camleCase
