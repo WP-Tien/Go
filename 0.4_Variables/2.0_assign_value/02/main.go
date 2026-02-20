@@ -6,7 +6,7 @@ import (
 	"math/cmplx"
 )
 
-// variables
+// Variables
 var i, j int = 1, 2
 
 var (

@@ -3,7 +3,6 @@ package main
 import "fmt"
 
 func main() {
-
 	// Example of a valid input
 	process(10)
 	// Example of an invalid input
@@ -11,7 +10,6 @@ func main() {
 }
 
 func process(input int) {
-
 	defer fmt.Println("Deferred 1")
 	defer fmt.Println("Deferred 2")
 

@@ -3,10 +3,8 @@ package main
 import "fmt"
 
 func main() {
-
 	fmt.Println(factorial(5))
 	fmt.Println(factorial(10))
-
 }
 
 // Giai thừa

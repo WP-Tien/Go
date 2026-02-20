@@ -3,7 +3,7 @@ package main
 import "fmt"
 
 func main() {
-	fmt.Println("Hello, World")
+	fmt.Println("Người ta xem tôi như một trò đùa, để thoả mản cái haha của bọn nó")
 }
 
 /*

@@ -22,5 +22,6 @@ func runSafe(f func()) {
 			fmt.Println("Goroutine recovered:", r)
 		}
 	}()
+
 	f()
 }

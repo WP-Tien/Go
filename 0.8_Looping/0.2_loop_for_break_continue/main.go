@@ -1,7 +1,5 @@
 package main
 
-import "fmt"
-
 func main() {
 	// Simple iteration over a range
 	// for i := 1; i <= 5; i++ {
@@ -39,10 +37,9 @@ func main() {
 	// 	fmt.Println() // Move to the next line
 	// }
 
-	for i := range 10 {
-		i++
-		fmt.Println(i)
-	}
-	fmt.Println("We have a lift off!")
-
+	// for i := range 10 {
+	// 	i++
+	// 	fmt.Println(i)
+	// }
+	// fmt.Println("We have a lift off!") // Chúng ta đã cất cánh
 }

@@ -1,1 +1,13 @@
-Ở trong golang nên sử dụng camleCase
+Buffered channale là gì trong Go?
+Buffered channel là channel có bộ đệm (buffer), cho phép gửi dữ liệu mà không cần chờ goroutine khác nhận ngay lập tức, miễn là buffer chưa đầy.
+
+1. Cách tạo buffered channel
+ch := make(chan int, 3)
+int -> kiểu dữ liệu
+3 -> dung lượng buffer
+Channel này có thể chưa tối đa 3 giá trị
+
+2. So sánh nhanh
+Loại channel            Gửi dữ liệu              Nhận dữ liệu
+Unbuffered              Chờ người nhận          Chờ người gửi
+Buffered                Chỉ chờ khi buffer đầy  Chỉ chờ khi buffer rỗng

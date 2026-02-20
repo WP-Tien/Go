@@ -3,12 +3,10 @@ package main
 import "fmt"
 
 func main() {
-
 	safeDivide(10, 2)
 	safeDivide(10, 0) // gây ra panic nhưng không làm crash chương trình
 
 	fmt.Println("Chương trình vẫn tiếp tục chạy...")
-
 }
 
 func safeDivide(a, b int) {

@@ -20,5 +20,4 @@ func main() {
 	// Để tránh lỗi nil khi sử dụng map, bạn cần khởi tạo nó:
 	m := make(map[string]int)
 	fmt.Println(m)
-
 }

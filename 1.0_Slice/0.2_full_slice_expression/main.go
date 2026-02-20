@@ -8,6 +8,8 @@ func main() {
 	// Slice chia sẽ dữ liệu chung
 
 	// [low : high : max]
+
+	// Create a slice
 	var x = make([]int, 0)
 
 	x = append(x, 1, 2, 3, 4, 5, 6, 7, 8, 9)
@@ -29,5 +31,4 @@ func main() {
 
 	a[1] = 99
 	fmt.Println(b[0]) // 99 ( cùng underlying array)
-
 }

@@ -20,7 +20,6 @@ func main() {
 	} else {
 		fmt.Println(result)
 	}
-
 }
 
 func divide(a, b int) (int, int) {

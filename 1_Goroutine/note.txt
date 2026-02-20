@@ -1,11 +1,49 @@
-Goroutine là đơn vị thực thi nhẹ (lightweight thread) trong Go, cho phép chạy các hàm song song (concurrency) một cách đơn giản và hiệu quả. Đây là một trong những tính năng mạnh nhất trong Go.
+Goroutine là một hàm hoặc phương thức chạy song song với các goroutine khác trong cùng chương trình Go.
+    - Nó nhẹ hơn thread của hệ điều hành
+    - Được Go runtime quản lý, không phải OS
+    - Có thể tạo hàng trăm nghìn goroutine mà vẫn hiệu quả
+    -> Có thể hiểu đơn giản
+    | Goroutine = "lightweight thread" của Go
 
- . Goroutine là một hàm hoặc đoạn mã chạy độc lập với các goroutine khác trong cùng chương trình.
- . Để tạo goroutine, chỉ cần thêm từ khoá go trước lời gọi hàm:
+Goroutine hoạt động như thế nào ?
+. Go runtime sử dụng mô hình M:N
+    - M goroutine
+    - N OS threads
+. Runtime tự động
+    - Lên lịch (scheduling)
+    - Chuyển đổi ngữ cảnh
+    - Phân phối goroutine lên các CPU core
+-> Lập trình viên không cần quản lý thread thủ công
 
- go myFunction()
+So sánh Goroutine và Thread
+Tiêu chí            Goroutine               OS Thread
+Bộ nhớ ban đầu      ~2KB                    ~1-2MB
+Tạo mới             Rất nhanh               Chậm
+Quản lý             Go runtime              Hệ điều hành
+Số lượng            Rất lớn                 Hạn chế
 
- Tại sao goroutine rất nhẹ ?
- . Mỗi goroutine chỉ dùng khoảng 2KB stack ban đầu (tự động tăng/giảm).
- . Scheduler của Go (GMP model) rất tối ưu.
- . Bạn có thể tạo hàng trăm nghìn goroutine mà không bị nặng như thread hệ điều hành.
+Vấn đề thường gặp
+. Goroutine kết thúc sớm khi main() kết thúc
+. Race condition khi truy cập dữ liệu chung
+(
+    Race condition xảy ra khi đồng thời thỏa mãn 3 điều kiện:
+
+    1. Có từ 2 goroutine trở lên
+    2. Cùng truy cập một vùng nhớ chung
+    3. Ít nhất một goroutine ghi (write) dữ liệu
+)
+. Deadlock nếu channel dùng sai cách
+=> Giải pháp
+. sync.WaitGroup
+. mutex
+. channel đúng cách
+
+Khi nào nên dùng Goroutine?
+Xử lý:
+. I/O (HTTP, DB, file)
+. Task song song
+. Worker pool
+. Server xử lý nhiều request
+Không nên:
+. Với tác vụ rất nhỏ, không cần song song
+. Khi logic khó kiểm soát đồng thời

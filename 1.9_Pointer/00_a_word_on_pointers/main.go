@@ -24,10 +24,7 @@ func main() {
 
 /*
 Value of a is: 20
-
 New value of a is: 21
-
 Value of b is: 71
-
 New value of b is: 81
 */

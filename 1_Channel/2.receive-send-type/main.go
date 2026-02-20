@@ -24,6 +24,10 @@ func main() {
 		ch <- 42
 		wg.Done()
 	}(ch)
+	/*
+		(ch) = “lấy channel ch ở ngoài, đưa vào cho goroutine dùng”
+		Không có (ch) → hàm không nhận được channel
+	*/
 
 	wg.Wait()
 }

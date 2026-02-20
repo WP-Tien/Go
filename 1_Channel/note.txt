@@ -1,0 +1,7 @@
+Trong Golang, channel là một cơ chế giao tiếp và đồng bộ giữa các goroutine. 
+Channel là ống dẫn để các goroutine gửi và nhận dữ liệu một cách an toàn mà không cần quản lý lock/mutex 
+
+Channel cho phép truyền dữ liệu giữa các goroutine
+Đảm bảo thread-safe
+Áp dụng triết lý của Go:
+👉 “Don’t communicate by sharing memory; share memory by communicating”

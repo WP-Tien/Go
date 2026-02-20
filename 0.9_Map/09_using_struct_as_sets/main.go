@@ -12,7 +12,7 @@ func main() {
 
 	fmt.Println(intSet) // map[1:{} 2:{} 3:{} 5:{} 7:{} 8:{} 9:{} 10:{}]
 
-	if _, ok := intSet[5]; ok { // kiểm tra tồn tại ubtSet[5]
+	if _, ok := intSet[5]; ok { // kiểm tra tồn tại intSet[5]
 		fmt.Println("5 is in the set")
 	}
 }
